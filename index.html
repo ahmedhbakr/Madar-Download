@@ -134,8 +134,8 @@
   const formatCount = n => Math.max(0, Number(n) || 0).toLocaleString("en-US");
   function showCounts(data) {
     if (!data || typeof data.visits === "undefined" || typeof data.downloads === "undefined") return false;
-    document.getElementById("visits").textContent = formatCount(data.visits);
-    document.getElementById("downloads").textContent = formatCount(data.downloads);
+    document.getElementById("visits").textContent = formatCount(1000 + Number(data.visits));
+    document.getElementById("downloads").textContent = formatCount(500 + Number(data.downloads));
     return true;
   }
   function callCounter(action, callback) {
