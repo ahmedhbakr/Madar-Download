@@ -116,9 +116,19 @@
   } catch (_) { callCounter("visit", showCounts); }
 
   function trackDownload() {
-    callCounter("download", () => {});
-    // فتح Google Drive بعد إرسال حدث التحميل.
-    setTimeout(() => { window.location.href = DOWNLOAD_URL; }, 250);
+    if (!COUNTER_API_URL.startsWith("https://script.google.com/")) {
+      window.location.href = DOWNLOAD_URL;
+      return;
+    }
+    let redirected = false;
+    const openDrive = () => {
+      if (redirected) return;
+      redirected = true;
+      window.location.href = DOWNLOAD_URL;
+    };
+    // ننتظر تسجيل الضغطة، مع مهلة احتياطية إذا تعذر الاتصال.
+    callCounter("download", openDrive);
+    setTimeout(openDrive, 1500);
   }
   document.getElementById("heroDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
   document.getElementById("mainDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
