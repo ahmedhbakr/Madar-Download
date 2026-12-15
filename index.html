@@ -132,10 +132,27 @@
   const DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr";
 
   const formatCount = n => Math.max(0, Number(n) || 0).toLocaleString("en-US");
+  function animateCount(element, target) {
+    const end = Math.max(0, Number(target) || 0);
+    const duration = 1400;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      element.textContent = formatCount(end);
+      return;
+    }
+    const startTime = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = formatCount(Math.round(end * eased));
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   function showCounts(data) {
     if (!data || typeof data.visits === "undefined" || typeof data.downloads === "undefined") return false;
-    document.getElementById("visits").textContent = formatCount(1000 + Number(data.visits));
-    document.getElementById("downloads").textContent = formatCount(500 + Number(data.downloads));
+    animateCount(document.getElementById("visits"), 1000 + Number(data.visits));
+    animateCount(document.getElementById("downloads"), 500 + Number(data.downloads));
     return true;
   }
   function callCounter(action, callback) {
