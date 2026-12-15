@@ -101,8 +101,8 @@
     <section class="wrap section" id="stats">
       <div class="section-head"><h2>مَدار وصل إلى كام؟</h2><p>الأرقام تتحدث مع كل زيارة وتحميل</p></div>
       <div class="stats">
-        <article class="stat"><div class="stat-icon">◉</div><div><div class="stat-label">زيارات صفحة التطبيق</div><div class="stat-number" id="visits">1,000</div><div class="stat-sub">زيارة فريدة لكل متصفح</div></div></article>
-        <article class="stat"><div class="stat-icon">↓</div><div><div class="stat-label">ضغطات تحميل التطبيق</div><div class="stat-number" id="downloads">1,000</div><div class="stat-sub">كل ضغطة على زر التحميل</div></div></article>
+        <article class="stat"><div class="stat-icon">◉</div><div><div class="stat-label">زيارات صفحة التطبيق</div><div class="stat-number" id="visits">0</div><div class="stat-sub">زيارة فريدة لكل متصفح</div></div></article>
+        <article class="stat"><div class="stat-icon">↓</div><div><div class="stat-label">ضغطات تحميل التطبيق</div><div class="stat-number" id="downloads">0</div><div class="stat-sub">كل ضغطة على زر التحميل</div></div></article>
       </div>
     </section>
     <section class="wrap section" id="features">
@@ -129,10 +129,9 @@
 <script>
   // بعد نشر Google Apps Script، ضع رابط Web App هنا.
   const COUNTER_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-  const BASE_COUNT = 1000;
   const DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr";
 
-  const formatCount = n => (BASE_COUNT + Math.max(0, Number(n) || 0)).toLocaleString("en-US");
+  const formatCount = n => Math.max(0, Number(n) || 0).toLocaleString("en-US");
   function showCounts(data) {
     if (data && typeof data.visits !== "undefined") document.getElementById("visits").textContent = formatCount(data.visits);
     if (data && typeof data.downloads !== "undefined") document.getElementById("downloads").textContent = formatCount(data.downloads);
