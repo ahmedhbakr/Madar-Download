@@ -40,7 +40,8 @@
     @keyframes shine{0%,55%{left:-40%}100%{left:130%}}
     .download-nudge{position:fixed;z-index:25;bottom:22px;left:22px;display:flex;align-items:center;gap:12px;max-width:min(390px,calc(100% - 30px));padding:12px 15px;border:1px solid #66e0c266;border-radius:17px;background:#14243aee;backdrop-filter:blur(16px);box-shadow:0 14px 45px #0007;opacity:0;visibility:hidden;transform:translateY(18px);transition:.4s ease}
     .download-nudge.show{opacity:1;visibility:visible;transform:translateY(0)}
-    .nudge-arrow{font-size:27px;color:var(--mint);animation:pointDown 1s ease-in-out infinite}
+    .nudge-close{border:0;background:transparent;color:#a9b5c8;font:22px Arial;cursor:pointer;padding:0 4px;line-height:1}
+    .nudge-copy span{display:block;color:#c0ccdc;font-size:12px}
     @keyframes pointDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
     .nudge-copy{font-size:13px;line-height:1.5}.nudge-copy b{display:block;color:var(--mint);font-size:15px}
     .nudge-link{white-space:nowrap;padding:8px 12px;border-radius:11px;background:linear-gradient(120deg,#77ebd0,#6db8ef);color:#0b1923;font-size:12px;font-weight:900}
@@ -157,9 +158,12 @@
     </section>
   </main>
   <aside class="download-nudge" id="downloadNudge" aria-live="polite">
-    <span class="nudge-arrow" aria-hidden="true">↓</span>
-    <span class="nudge-copy"><b>لازم تجرب مَدار!</b>حمّل التطبيق وابدأ تنظيم يومك.</span>
+    <div class="nudge-copy">
+      <b>لازم تجرب مَدار!</b>
+      <span>حمّل التطبيق وابدأ تنظيم يومك.</span>
+    </div>
     <a class="nudge-link" href="#download-cta">نزّل التطبيق</a>
+    <button class="nudge-close" id="closeNudge" type="button" aria-label="إغلاق الرسالة">×</button>
   </aside>
   <footer class="footer"><div class="wrap">مَدار MADAR · جميع الحقوق محفوظة</div></footer>
 <script>
@@ -245,6 +249,7 @@
   // Fetch and animate counters only when the counter section is close to view.
   const statsSection = document.getElementById("stats");
   const nudge = document.getElementById("downloadNudge");
+  document.getElementById("closeNudge").addEventListener("click", () => nudge.classList.remove("show"));
   let statsRequested = false;
   function loadStatsWhenVisible() {
     if (statsRequested) return;
