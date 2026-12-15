@@ -162,7 +162,7 @@
       <b>لازم تجرب مَدار!</b>
       <span>حمّل التطبيق وابدأ تنظيم يومك.</span>
     </div>
-    <a class="nudge-link" href="#download-cta">نزّل التطبيق</a>
+    <a class="nudge-link" id="nudgeDownload" href="https://drive.google.com/uc?export=download&amp;id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr">نزّل التطبيق</a>
     <button class="nudge-close" id="closeNudge" type="button" aria-label="إغلاق الرسالة">×</button>
   </aside>
   <footer class="footer"><div class="wrap">مَدار MADAR · جميع الحقوق محفوظة</div></footer>
@@ -306,6 +306,7 @@
   }
   document.getElementById("heroDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
   document.getElementById("mainDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
+  document.getElementById("nudgeDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
   if (!COUNTER_API_URL.startsWith("https://script.google.com/")) {
     document.getElementById("visits").title = "يتم تفعيل العداد بعد ربط Google Apps Script";
     document.getElementById("downloads").title = "يتم تفعيل العداد بعد ربط Google Apps Script";
