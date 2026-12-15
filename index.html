@@ -17,12 +17,42 @@
     .visual{position:relative;min-height:390px;display:grid;place-items:center}.orb{position:absolute;width:290px;height:290px;border-radius:50%;background:linear-gradient(145deg,#5fe0c4,#497ec4);filter:blur(1px);opacity:.16}.phone{position:relative;width:238px;height:405px;border:7px solid #27364b;border-radius:34px;background:linear-gradient(160deg,#1a2c42,#0e1929);box-shadow:0 35px 90px #0008,0 0 0 1px #ffffff14;transform:rotate(-5deg);padding:18px 15px}.phone-top{display:flex;justify-content:space-between;color:#b9c8d8;font-size:10px}.app-head{display:flex;justify-content:space-between;align-items:center;margin:23px 0 14px}.app-title{font-weight:900;font-size:19px}.avatar{width:30px;height:30px;border-radius:50%;background:#31516b}.balance{background:linear-gradient(135deg,#2e8d83,#275e78);padding:15px;border-radius:17px;margin-bottom:13px}.balance small{color:#d1f8ef;font-size:10px}.balance strong{display:block;font-size:23px;direction:ltr;text-align:right}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#ffffff0b;border:1px solid #ffffff0d;border-radius:13px;padding:12px 10px;height:75px}.tile b{display:block;font-size:17px}.tile small{color:#a9b5c8;font-size:9px}.minirow{height:42px;margin-top:9px;border-radius:11px;background:#ffffff0b;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px;color:#c5d1df}.float{position:absolute;z-index:2;border:1px solid #ffffff18;background:#17253aee;backdrop-filter:blur(12px);border-radius:15px;padding:12px 16px;box-shadow:0 16px 35px #0005}.float.one{top:46px;right:0}.float.two{bottom:46px;left:0}.float b{display:block;font-size:15px}.float small{color:var(--muted);font-size:11px}
     .section{padding:54px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:30px;margin:0 0 6px}.section-head p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{border:1px solid var(--line);border-radius:20px;padding:23px;background:linear-gradient(145deg,#15243a,#101a2a);display:flex;align-items:center;gap:18px}.stat-icon{width:53px;height:53px;border-radius:16px;background:#66e0c21a;color:var(--mint);display:grid;place-items:center;font-size:24px;flex-shrink:0}.stat:nth-child(2) .stat-icon{background:#79a9ff1a;color:var(--blue)}.stat-label{color:var(--muted);font-size:13px}.stat-number{font-size:31px;font-weight:900;line-height:1.35;direction:ltr;text-align:right}.stat-sub{color:#77869d;font-size:11px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:20px;border:1px solid var(--line);background:#ffffff05;border-radius:17px}.feature-icon{font-size:22px;color:var(--mint)}.feature h3{margin:8px 0 4px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px}
     .screenshots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.screenshot-card{margin:0;padding:12px;border:1px solid var(--line);border-radius:18px;background:#ffffff05;overflow:hidden}.screenshot-frame{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#1b3048,#101a2a);display:grid;place-items:center;border:1px solid #ffffff12}.screenshot-frame img{width:100%;height:100%;object-fit:contain;display:block}.screenshot-placeholder{display:none;color:var(--mint);font-size:24px;font-weight:800}.screenshot-card figcaption{text-align:center;color:var(--muted);font-size:13px;padding-top:8px}.downloadbox{padding:36px;border-radius:24px;border:1px solid #66e0c233;background:linear-gradient(130deg,#18364a,#142338 70%);text-align:center}.downloadbox h2{font-size:29px;margin:0 0 7px}.downloadbox p{color:#b6c5d6;margin:0 0 20px}.downloadbox .btn{min-width:220px}.version{font-size:12px;color:#8798ad;margin-top:12px}.footer{border-top:1px solid var(--line);margin-top:65px;padding:25px 0;color:#8290a4;font-size:12px;text-align:center}
+    /* Motion system */
+    body::before,body::after{content:"";position:fixed;z-index:-1;width:360px;height:360px;border-radius:50%;filter:blur(85px);opacity:.13;pointer-events:none;animation:ambient 16s ease-in-out infinite alternate}
+    body::before{background:#48d8bd;top:12%;left:-190px}body::after{background:#5d83e8;right:-210px;bottom:8%;animation-delay:-7s}
+    @keyframes ambient{to{transform:translate(90px,-55px) scale(1.18)}}
+    .scroll-progress{position:fixed;z-index:30;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));box-shadow:0 0 14px #66e0c2aa}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .hero .eyebrow{animation:fadeDown .8s both}.hero h1{animation:fadeUp .85s .12s both}.hero .lead{animation:fadeUp .85s .22s both}.hero .actions{animation:fadeUp .85s .32s both}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .phone{animation:phoneFloat 6s ease-in-out infinite;transform-origin:center}
+    @keyframes phoneFloat{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-13px)}}
+    .orb{animation:orbPulse 5s ease-in-out infinite alternate}
+    @keyframes orbPulse{to{transform:scale(1.16);opacity:.25}}
+    .float{animation:floatCard 5s ease-in-out infinite}.float.two{animation-delay:-2.5s}
+    @keyframes floatCard{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    .feature,.stat,.screenshot-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+    .feature:hover,.stat:hover,.screenshot-card:hover{transform:translateY(-7px);border-color:#66e0c266;box-shadow:0 18px 45px #0003}
+    .screenshot-card img{transition:transform .7s ease}.screenshot-card:hover img{transform:scale(1.035)}
+    .downloadbox{position:relative;overflow:hidden}.downloadbox::before{content:"";position:absolute;inset:-80% auto -80% -35%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff12,transparent);animation:shine 6s ease-in-out infinite}
+    @keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+    .download-nudge{position:fixed;z-index:25;bottom:22px;left:22px;display:flex;align-items:center;gap:12px;max-width:min(390px,calc(100% - 30px));padding:12px 15px;border:1px solid #66e0c266;border-radius:17px;background:#14243aee;backdrop-filter:blur(16px);box-shadow:0 14px 45px #0007;opacity:0;visibility:hidden;transform:translateY(18px);transition:.4s ease}
+    .download-nudge.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .nudge-arrow{font-size:27px;color:var(--mint);animation:pointDown 1s ease-in-out infinite}
+    @keyframes pointDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+    .nudge-copy{font-size:13px;line-height:1.5}.nudge-copy b{display:block;color:var(--mint);font-size:15px}
+    .nudge-link{white-space:nowrap;padding:8px 12px;border-radius:11px;background:linear-gradient(120deg,#77ebd0,#6db8ef);color:#0b1923;font-size:12px;font-weight:900}
+    .stat-number.counting{color:var(--mint);text-shadow:0 0 22px #66e0c244}
+    @media(max-width:760px){.download-nudge{left:12px;right:12px;bottom:12px;max-width:none;justify-content:space-between}.nudge-copy{font-size:12px}.nudge-copy b{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){body::before,body::after,.phone,.orb,.float,.downloadbox::before,.nudge-arrow{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
     @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{height:70px}.navtag{font-size:11px}.hero{grid-template-columns:1fr;gap:10px;padding:54px 0 30px;text-align:center}.hero .lead{margin-inline:auto;font-size:16px}.actions{justify-content:center}.visual{min-height:400px;order:2}.phone{width:218px;height:375px}.float.one{right:2px}.float.two{left:2px}.stats{grid-template-columns:1fr}.features{grid-template-columns:1fr}.screenshots{grid-template-columns:1fr;gap:14px}.screenshot-frame{aspect-ratio:4/5;max-height:520px}.section{padding:38px 0}.downloadbox{padding:27px 18px}.stat{padding:18px}.stat-number{font-size:27px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="wrap nav">
+  <div class="scroll-progress" id="scrollProgress"></div>\n  <header class="wrap nav">
     <a class="brand" href="#"><span class="brandmark">م</span><span>مَدار</span></a>
     <span class="navtag">إدارة يومك تبدأ من هنا</span>
   </header>
@@ -125,7 +155,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap">مَدار MADAR · جميع الحقوق محفوظة</div></footer>
+  <aside class="download-nudge" id="downloadNudge" aria-live="polite">\n    <span class="nudge-arrow" aria-hidden="true">↓</span>\n    <span class="nudge-copy"><b>لازم تجرب مَدار!</b>حمّل التطبيق وابدأ تنظيم يومك.</span>\n    <a class="nudge-link" href="#download-cta">نزّل التطبيق</a>\n  </aside>\n  <footer class="footer"><div class="wrap">مَدار MADAR · جميع الحقوق محفوظة</div></footer>
 <script>
   // بعد نشر Google Apps Script، ضع رابط Web App هنا.
   const COUNTER_API_URL = "https://script.google.com/macros/s/AKfycbwPosB-6j4nhUijBKGweXNEqukGQgJOJ6y3HxN-pOGfK1gpGMyaKDn9bgPBsp5n5zVtZQ/exec";
@@ -168,7 +198,7 @@
     };
     window[cb] = data => {
       try {
-        if (showCounts(data) && callback) callback(data);
+        if (callback) callback(data);
       } finally {
         cleanup();
       }
@@ -180,13 +210,73 @@
   const visitKey = "madar_download_page_visited_v2";
   let alreadyVisited = false;
   try { alreadyVisited = localStorage.getItem(visitKey) === "1"; } catch (_) {}
-  if (alreadyVisited) {
-    callCounter("stats");
-  } else {
+  if (!alreadyVisited) {
     callCounter("visit", () => {
       try { localStorage.setItem(visitKey, "1"); } catch (_) {}
     });
   }
+
+  // Reveal sections and cards only as they approach the viewport.
+  const revealTargets = document.querySelectorAll(".section-head,.stat,.feature,.screenshot-card,.downloadbox");
+  revealTargets.forEach((el, index) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = (index % 3) * 90 + "ms";
+  });
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px 70px 0px"});
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add("is-visible"));
+  }
+
+  // Fetch and animate counters only when the counter section is close to view.
+  const statsSection = document.getElementById("stats");
+  const nudge = document.getElementById("downloadNudge");
+  let statsRequested = false;
+  function loadStatsWhenVisible() {
+    if (statsRequested) return;
+    statsRequested = true;
+    callCounter("stats", data => {
+      const visits = document.getElementById("visits");
+      const downloads = document.getElementById("downloads");
+      visits.classList.add("counting");
+      downloads.classList.add("counting");
+      showCounts(data);
+      window.setTimeout(() => {
+        visits.classList.remove("counting");
+        downloads.classList.remove("counting");
+      }, 1700);
+    });
+    nudge.classList.add("show");
+  }
+  if ("IntersectionObserver" in window) {
+    const statsObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        loadStatsWhenVisible();
+        statsObserver.disconnect();
+      }
+    }, {threshold: 0.12, rootMargin: "0px 0px 120px 0px"});
+    statsObserver.observe(statsSection);
+  } else {
+    loadStatsWhenVisible();
+  }
+
+  // Reading progress indicator.
+  const progress = document.getElementById("scrollProgress");
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = percent + "%";
+  }
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  updateProgress();
 
   function trackDownload() {
     if (!COUNTER_API_URL.startsWith("https://script.google.com/")) {
