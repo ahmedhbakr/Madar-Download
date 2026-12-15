@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="مَدار — تطبيق يساعدك على تنظيم أموالك ومهامك وملاحظاتك في مكان واحد.">
+  <title>مَدار | كل يومك في مكان واحد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:rgba(255,255,255,.09);--text:#f5f7fb;--muted:#a9b5c8;--mint:#66e0c2;--blue:#79a9ff;--gold:#f6c76a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 4%,rgba(43,105,141,.25),transparent 38%),radial-gradient(ellipse at 12% 45%,rgba(65,79,143,.16),transparent 32%),var(--bg);color:var(--text);font-family:"Cairo",sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:23px}.brandmark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#75ead0,#4a9fd5);display:grid;place-items:center;color:#0b1723;font-size:24px;box-shadow:0 8px 30px #55cbb044}.navtag{color:var(--muted);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center;padding:78px 0 64px;min-height:550px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #66e0c244;background:#66e0c20c;color:var(--mint);border-radius:99px;font-size:13px;font-weight:700}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}h1{font-size:clamp(42px,6vw,68px);line-height:1.2;margin:20px 0 14px;font-weight:900;letter-spacing:-1.5px}h1 span{color:var(--mint)}.lead{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 28px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 23px;font:700 16px "Cairo",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,#77ebd0,#6db8ef);color:#0b1923;box-shadow:0 12px 35px #65d9c52b}.secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text)}.smallnote{font-size:12px;color:#8391a7;margin-top:13px}
+    .visual{position:relative;min-height:390px;display:grid;place-items:center}.orb{position:absolute;width:290px;height:290px;border-radius:50%;background:linear-gradient(145deg,#5fe0c4,#497ec4);filter:blur(1px);opacity:.16}.phone{position:relative;width:238px;height:405px;border:7px solid #27364b;border-radius:34px;background:linear-gradient(160deg,#1a2c42,#0e1929);box-shadow:0 35px 90px #0008,0 0 0 1px #ffffff14;transform:rotate(-5deg);padding:18px 15px}.phone-top{display:flex;justify-content:space-between;color:#b9c8d8;font-size:10px}.app-head{display:flex;justify-content:space-between;align-items:center;margin:23px 0 14px}.app-title{font-weight:900;font-size:19px}.avatar{width:30px;height:30px;border-radius:50%;background:#31516b}.balance{background:linear-gradient(135deg,#2e8d83,#275e78);padding:15px;border-radius:17px;margin-bottom:13px}.balance small{color:#d1f8ef;font-size:10px}.balance strong{display:block;font-size:23px;direction:ltr;text-align:right}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#ffffff0b;border:1px solid #ffffff0d;border-radius:13px;padding:12px 10px;height:75px}.tile b{display:block;font-size:17px}.tile small{color:#a9b5c8;font-size:9px}.minirow{height:42px;margin-top:9px;border-radius:11px;background:#ffffff0b;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px;color:#c5d1df}.float{position:absolute;z-index:2;border:1px solid #ffffff18;background:#17253aee;backdrop-filter:blur(12px);border-radius:15px;padding:12px 16px;box-shadow:0 16px 35px #0005}.float.one{top:46px;right:0}.float.two{bottom:46px;left:0}.float b{display:block;font-size:15px}.float small{color:var(--muted);font-size:11px}
+    .section{padding:54px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:30px;margin:0 0 6px}.section-head p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{border:1px solid var(--line);border-radius:20px;padding:23px;background:linear-gradient(145deg,#15243a,#101a2a);display:flex;align-items:center;gap:18px}.stat-icon{width:53px;height:53px;border-radius:16px;background:#66e0c21a;color:var(--mint);display:grid;place-items:center;font-size:24px;flex-shrink:0}.stat:nth-child(2) .stat-icon{background:#79a9ff1a;color:var(--blue)}.stat-label{color:var(--muted);font-size:13px}.stat-number{font-size:31px;font-weight:900;line-height:1.35;direction:ltr;text-align:right}.stat-sub{color:#77869d;font-size:11px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:20px;border:1px solid var(--line);background:#ffffff05;border-radius:17px}.feature-icon{font-size:22px;color:var(--mint)}.feature h3{margin:8px 0 4px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px}
+    .downloadbox{padding:36px;border-radius:24px;border:1px solid #66e0c233;background:linear-gradient(130deg,#18364a,#142338 70%);text-align:center}.downloadbox h2{font-size:29px;margin:0 0 7px}.downloadbox p{color:#b6c5d6;margin:0 0 20px}.downloadbox .btn{min-width:220px}.version{font-size:12px;color:#8798ad;margin-top:12px}.footer{border-top:1px solid var(--line);margin-top:65px;padding:25px 0;color:#8290a4;font-size:12px;text-align:center}
+    @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{height:70px}.navtag{font-size:11px}.hero{grid-template-columns:1fr;gap:10px;padding:54px 0 30px;text-align:center}.hero .lead{margin-inline:auto;font-size:16px}.actions{justify-content:center}.visual{min-height:400px;order:2}.phone{width:218px;height:375px}.float.one{right:2px}.float.two{left:2px}.stats{grid-template-columns:1fr}.features{grid-template-columns:1fr}.section{padding:38px 0}.downloadbox{padding:27px 18px}.stat{padding:18px}.stat-number{font-size:27px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="brandmark">م</span><span>مَدار</span></a>
+    <span class="navtag">إدارة يومك تبدأ من هنا</span>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow"><i class="dot"></i> تطبيقك لتنظيم تفاصيل يومك</span>
+        <h1>كل تفاصيل يومك<br><span>في مكان واحد</span></h1>
+        <p class="lead">مَدار يساعدك تتابع أموالك، وتنظم مهامك وملاحظاتك، وتحتفظ بأفكارك ومواعيدك من خلال تطبيق واحد.</p>
+        <div class="actions">
+          <a class="btn primary" id="heroDownload" href="https://drive.google.com/uc?export=download&amp;id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr">↓ تحميل التطبيق APK</a>
+          <a class="btn secondary" href="#features">اكتشف المميزات</a>
+        </div>
+        <div class="smallnote">متاح لأجهزة Android · ملف APK من Google Drive</div>
+      </div>
+      <div class="visual" aria-label="تصميم توضيحي لواجهة تطبيق مدار">
+        <div class="orb"></div>
+        <div class="float one"><b>إدارة أموالك</b><small>حسابات ومصروفات وميزانيات</small></div>
+        <div class="phone">
+          <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
+          <div class="app-head"><span class="app-title">أهلاً بك في مَدار</span><span class="avatar"></span></div>
+          <div class="balance"><small>إجمالي رصيدك</small><strong>12,450.00</strong><small>جنيه مصري</small></div>
+          <div class="tiles">
+            <div class="tile"><b>مصروفاتي</b><small>تابع نفقاتك</small></div>
+            <div class="tile"><b>ميزانيتي</b><small>خطط للشهر</small></div>
+            <div class="tile"><b>مهامي</b><small>نظم يومك</small></div>
+            <div class="tile"><b>ملاحظاتي</b><small>سجل أفكارك</small></div>
+          </div>
+          <div class="minirow"><span>آخر المعاملات</span><span>عرض الكل ←</span></div>
+          <div class="minirow"><span>مصروفات اليوم</span><b>− 250.00</b></div>
+        </div>
+        <div class="float two"><b>مهامك وملاحظاتك</b><small>كل شيء منظم وفي متناولك</small></div>
+      </div>
+    </section>
+    <section class="wrap section" id="stats">
+      <div class="section-head"><h2>مَدار وصل إلى كام؟</h2><p>الأرقام تتحدث مع كل زيارة وتحميل</p></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-icon">◉</div><div><div class="stat-label">زيارات صفحة التطبيق</div><div class="stat-number" id="visits">1,000</div><div class="stat-sub">زيارة فريدة لكل متصفح</div></div></article>
+        <article class="stat"><div class="stat-icon">↓</div><div><div class="stat-label">ضغطات تحميل التطبيق</div><div class="stat-number" id="downloads">1,000</div><div class="stat-sub">كل ضغطة على زر التحميل</div></div></article>
+      </div>
+    </section>
+    <section class="wrap section" id="features">
+      <div class="section-head"><h2>كل ما تحتاجه في تطبيق واحد</h2><p>أدوات تساعدك على إدارة تفاصيل يومك</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">◈</div><h3>إدارة الأموال</h3><p>تابع الحسابات والمحافظ والمصروفات والإيرادات والتحويلات.</p></article>
+        <article class="feature"><div class="feature-icon">▤</div><h3>الميزانيات والادخار</h3><p>خطط لميزانيتك وتابع الديون والمدخرات والالتزامات.</p></article>
+        <article class="feature"><div class="feature-icon">✓</div><h3>المهام والتذكيرات</h3><p>نظم مهامك ومواعيدك وتابع ما تريد إنجازه.</p></article>
+        <article class="feature"><div class="feature-icon">✎</div><h3>الملاحظات والأفكار</h3><p>احتفظ بملاحظاتك وأفكارك في مكان واحد.</p></article>
+        <article class="feature"><div class="feature-icon">◷</div><h3>الأحداث والأخبار</h3><p>تابع الأحداث والأخبار التي تهمك من داخل التطبيق.</p></article>
+        <article class="feature"><div class="feature-icon">◎</div><h3>تجربة تناسبك</h3><p>استخدم العربية أو الإنجليزية، وخصص تجربتك حسب احتياجك.</p></article>
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="downloadbox">
+        <h2>ابدأ استخدام مَدار الآن</h2>
+        <p>حمّل ملف APK وثبّت التطبيق على جهاز Android.</p>
+        <a class="btn primary" id="mainDownload" href="https://drive.google.com/uc?export=download&amp;id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr">↓ تحميل التطبيق APK</a>
+        <div class="version">الإصدار المتاح على Google Drive</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">مَدار MADAR · جميع الحقوق محفوظة</div></footer>
+<script>
+  // بعد نشر Google Apps Script، ضع رابط Web App هنا.
+  const COUNTER_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  const BASE_COUNT = 1000;
+  const DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1t5FG-I17v9F_jCZ53WihDxz4RTZfn1Mr";
+
+  const formatCount = n => (BASE_COUNT + Math.max(0, Number(n) || 0)).toLocaleString("en-US");
+  function showCounts(data) {
+    if (data && typeof data.visits !== "undefined") document.getElementById("visits").textContent = formatCount(data.visits);
+    if (data && typeof data.downloads !== "undefined") document.getElementById("downloads").textContent = formatCount(data.downloads);
+  }
+  function callCounter(action, callback) {
+    if (!COUNTER_API_URL.startsWith("https://script.google.com/")) return;
+    const cb = "madarCounter_" + Date.now() + "_" + Math.floor(Math.random()*10000);
+    window[cb] = data => { try { if (callback) callback(data); } finally { delete window[cb]; script.remove(); } };
+    const script = document.createElement("script");
+    script.src = COUNTER_API_URL + "?action=" + encodeURIComponent(action) + "&callback=" + cb + "&t=" + Date.now();
+    script.onerror = () => { delete window[cb]; script.remove(); };
+    document.head.appendChild(script);
+  }
+  const visitKey = "madar_download_page_visited_v1";
+  try {
+    if (!localStorage.getItem(visitKey)) {
+      localStorage.setItem(visitKey, "1");
+      callCounter("visit", showCounts);
+    } else {
+      callCounter("stats", showCounts);
+    }
+  } catch (_) { callCounter("visit", showCounts); }
+
+  function trackDownload() {
+    callCounter("download", () => {});
+    // فتح Google Drive بعد إرسال حدث التحميل.
+    setTimeout(() => { window.location.href = DOWNLOAD_URL; }, 250);
+  }
+  document.getElementById("heroDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
+  document.getElementById("mainDownload").addEventListener("click", e => { e.preventDefault(); trackDownload(); });
+  if (!COUNTER_API_URL.startsWith("https://script.google.com/")) {
+    document.getElementById("visits").title = "يتم تفعيل العداد بعد ربط Google Apps Script";
+    document.getElementById("downloads").title = "يتم تفعيل العداد بعد ربط Google Apps Script";
+  }
+</script>
+</body>
+</html>
