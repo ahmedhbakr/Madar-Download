@@ -133,27 +133,43 @@
 
   const formatCount = n => Math.max(0, Number(n) || 0).toLocaleString("en-US");
   function showCounts(data) {
-    if (data && typeof data.visits !== "undefined") document.getElementById("visits").textContent = formatCount(data.visits);
-    if (data && typeof data.downloads !== "undefined") document.getElementById("downloads").textContent = formatCount(data.downloads);
+    if (!data || typeof data.visits === "undefined" || typeof data.downloads === "undefined") return false;
+    document.getElementById("visits").textContent = formatCount(data.visits);
+    document.getElementById("downloads").textContent = formatCount(data.downloads);
+    return true;
   }
   function callCounter(action, callback) {
     if (!COUNTER_API_URL.startsWith("https://script.google.com/")) return;
     const cb = "madarCounter_" + Date.now() + "_" + Math.floor(Math.random()*10000);
-    window[cb] = data => { try { if (callback) callback(data); } finally { delete window[cb]; script.remove(); } };
     const script = document.createElement("script");
+    let finished = false;
+    const cleanup = () => {
+      if (finished) return;
+      finished = true;
+      delete window[cb];
+      script.remove();
+    };
+    window[cb] = data => {
+      try {
+        if (showCounts(data) && callback) callback(data);
+      } finally {
+        cleanup();
+      }
+    };
     script.src = COUNTER_API_URL + "?action=" + encodeURIComponent(action) + "&callback=" + cb + "&t=" + Date.now();
-    script.onerror = () => { delete window[cb]; script.remove(); };
+    script.onerror = cleanup;
     document.head.appendChild(script);
   }
-  const visitKey = "madar_download_page_visited_v1";
-  try {
-    if (!localStorage.getItem(visitKey)) {
-      localStorage.setItem(visitKey, "1");
-      callCounter("visit", showCounts);
-    } else {
-      callCounter("stats", showCounts);
-    }
-  } catch (_) { callCounter("visit", showCounts); }
+  const visitKey = "madar_download_page_visited_v2";
+  let alreadyVisited = false;
+  try { alreadyVisited = localStorage.getItem(visitKey) === "1"; } catch (_) {}
+  if (alreadyVisited) {
+    callCounter("stats");
+  } else {
+    callCounter("visit", () => {
+      try { localStorage.setItem(visitKey, "1"); } catch (_) {}
+    });
+  }
 
   function trackDownload() {
     if (!COUNTER_API_URL.startsWith("https://script.google.com/")) {
